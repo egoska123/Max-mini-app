@@ -16,6 +16,9 @@ export function transformProfileForPage(apiProfile: UserProfile): ProfileData {
   const faculty = parts[1] || "";
   const group = parts[2] || "";
 
+  // Формируем должность для преподавателя (kafedra)
+  const position = apiProfile.kafedra || null;
+
   return {
     fullName: apiProfile.full_name,
     course,
@@ -25,6 +28,10 @@ export function transformProfileForPage(apiProfile: UserProfile): ProfileData {
     studentId: apiProfile.student_card || "",
     role: apiProfile.role || "",
     avatarUrl: avatar, // Используем дефолтный аватар
+    // Поля для преподавателя
+    position: position || undefined,
+    placeOfWork: apiProfile.place_of_work || undefined,
+    tabNumber: apiProfile.tab_number || undefined,
   };
 }
 
