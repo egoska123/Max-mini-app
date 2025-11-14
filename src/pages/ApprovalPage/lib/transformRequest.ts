@@ -1,6 +1,5 @@
 import type { ApprovalRequest as ApiApprovalRequest } from "@/api/requests";
 import type { RequestStatus } from "@/components/widgets/RequestCard";
-import { formatDate } from "@/lib/formatDate";
 
 /**
  * Маппинг статусов из API в статусы для RequestCard
